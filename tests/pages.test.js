@@ -47,7 +47,7 @@ test('the first page is complete in Hindi', () => {
 test('a shared link has its picture', () => {
   const pages = [home, ...CITIES.filter(({ isIndian }) => isIndian).map(({ id }) => cityPage(page, id, SITE))];
   for (const html of pages) {
-    const [, picture] = html.match(/og:image" content="[^"]*\/share\/(\w+)\.jpg"/) ?? [];
+    const [, picture] = html.match(/og:image" content="[^"]*\/share\/([\w-]+)\.jpg"/) ?? [];
     assert.ok(picture && existsSync(`public/share/${picture}.jpg`), html.match(/<title>.*<\/title>/)[0]);
   }
 });

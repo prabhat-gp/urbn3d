@@ -6,7 +6,7 @@ Real cities in 3D, in the browser: every house, street and tree from open map da
 
 ![Bangalore](docs/city.webp)
 
-- **Eight cities so far:** Bangalore, Mumbai, Hyderabad, Delhi, Ahmedabad, Jaipur, Kolkata and Pune, each with its own colours, landmarks, buses and autos.
+- **Nine cities so far:** Bangalore, Mumbai, Navi Mumbai, Hyderabad, Delhi, Ahmedabad, Jaipur, Kolkata and Pune, each with its own colours, landmarks, buses and autos.
 - **Look around:** from above, flying, walking, driving an auto, behind a bus, or on a tour of the landmarks.
 - **The metro:** trains, stations, tunnels, and trips from door to door with the right exit. It can be switched off.
 - **Light:** a city opens with about 3 to 4 MB and streams the rest. It lowers its detail by itself on slow devices, and works on phones.
@@ -27,17 +27,18 @@ Open http://127.0.0.1:5190.
 
 ## Pages
 
-| Address      | What it shows                                                        |
-| ------------ | -------------------------------------------------------------------- |
-| `/`          | India in 3D, in the light of this moment: a click on a city opens it |
-| `/ahmedabad` | Ahmedabad                                                            |
-| `/bangalore` | Bengaluru (`/bengaluru` leads here too)                              |
-| `/delhi`     | Delhi                                                                |
-| `/hyderabad` | Hyderabad                                                            |
-| `/jaipur`    | Jaipur                                                               |
-| `/kolkata`   | Kolkata                                                              |
-| `/mumbai`    | Mumbai                                                               |
-| `/pune`      | Pune                                                                 |
+| Address        | What it shows                                                        |
+| -------------- | -------------------------------------------------------------------- |
+| `/`            | India in 3D, in the light of this moment: a click on a city opens it |
+| `/ahmedabad`   | Ahmedabad                                                            |
+| `/bangalore`   | Bengaluru (`/bengaluru` leads here too)                              |
+| `/delhi`       | Delhi                                                                |
+| `/hyderabad`   | Hyderabad                                                            |
+| `/jaipur`      | Jaipur                                                               |
+| `/kolkata`     | Kolkata                                                              |
+| `/mumbai`      | Mumbai                                                               |
+| `/navi-mumbai` | Navi Mumbai                                                          |
+| `/pune`        | Pune                                                                 |
 
 Every folder in `cities/` gets its page, its place in the list and, in India, its name on the map by itself. A famous building on the map is a line in [src/home/famous.js](src/home/famous.js) and one in `tools/build_miniatures.js`. `/?hour=19` shows India at another hour. Older links such as `/?city=mumbai` still work.
 

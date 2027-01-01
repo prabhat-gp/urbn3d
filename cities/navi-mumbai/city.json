@@ -1,0 +1,19 @@
+{
+  "name": {
+    "en": "Navi Mumbai",
+    "mr": "नवी मुंबई",
+    "hi": "नवी मुंबई"
+  },
+  "lat": 19.0308,
+  "lon": 73.0199,
+  "metresPerLon": 105273,
+  "metresPerLat": 110692,
+  "country": "IN",
+  "timeZone": "Asia/Kolkata",
+  "drivesOnRight": false,
+  "squares": [-22, -22, 34, 38],
+  "pictures": {
+    "soil": [-25500, -23500, 41000],
+    "land": [-50000, -48000, 90000]
+  }
+}

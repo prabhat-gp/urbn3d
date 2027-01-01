@@ -29,6 +29,8 @@ MODELS = OWN.get('models', [])                          # drawn as their own mod
 UNDER = OWN.get('under', [])                            # outlines of underground stations without the mark that says so: lat, lon, radius
 HUTS = OWN.get('huts', [])                              # areas so dense that the map has only some of their houses: outlines of lat, lon
 WRONG = OWN.get('wrongHeights', [])                     # names of houses whose height is wrong in the map
+AREAS = OWN.get('areas', [])                             # an area whose houses are all one published height: lat, lon, radius, floors, and the area of a single one of them
+NAMES = None                                             # the name of each box, kept beside it so "areas" can leave one kind out
 t0 = time.time()
 def say(*a): print(f'{time.time() - t0:5.1f}s', *a, flush=True)
 def to_m(c): return np.column_stack(((c[:, 0] - LON0) * KX, -(c[:, 1] - LAT0) * KZ))
@@ -84,10 +86,13 @@ def boxes(part):
         p = shapely.get_coordinates(shapely.get_exterior_ring(o)).reshape(-1, 5, 2); e, q = p[:, 1] - p[:, 0], p[:, 2] - p[:, 1]
         w, d = np.hypot(*e.T), np.hypot(*q.T); an = np.arctan2(e[:, 1], e[:, 0]); c = (p[:, 0] + p[:, 2]) / 2; fill = np.clip(A / np.maximum(w * d, 1), .3, 1)
         cut = (A > 350) & (fill < .8); k2 = np.sqrt(np.where(fill < .9, fill, 1))
-        r = np.column_stack((c, w * k2, d * k2, an, A, H, F, low)); out.append(r[~cut])
+        names = np.array([(nam or {}).get('primary') or '' for nam in t['names'].to_pylist()], dtype=object)[ok][good]
+        r = np.column_stack((c, w * k2, d * k2, an, A, H, F, low)); out.append((r[~cut], names[~cut]))
         for i in np.nonzero(cut)[0]:
-            s = split(g[i], an[i]); out.append(np.array([(x, z, a, b2, an[i], A[i], H[i], F[i], low[i]) for x, z, a, b2, _ in s]).reshape(-1, 9))
-    return np.vstack(out)
+            s = split(g[i], an[i]); out.append((np.array([(x, z, a, b2, an[i], A[i], H[i], F[i], low[i]) for x, z, a, b2, _ in s]).reshape(-1, 9), np.full(len(s), names[i], dtype=object)))
+    boxes_out, names_out = zip(*out)
+    np.save(f'{WORK}/names.{part[0]}.npy', np.concatenate(names_out))
+    return np.vstack(boxes_out)
 
 
 def heights(B, look, rng):
@@ -227,10 +232,41 @@ if __name__ == '__main__':
         with mp.get_context('spawn').Pool(2) as pool:
             r = pool.map_async(roads, [0]); B = np.vstack(pool.map(boxes, [(0, 2), (1, 2)])); cells = r.get()[0]
         pickle.dump((B, cells), open(saved, 'wb'), 5)
+    # the names of the boxes, written by boxes() beside the shapes, so that "areas" can leave the club house and the
+    # shops at their own height while the blocks around them take the published one
+    if AREAS:
+        parts = sorted(glob.glob(f'{WORK}/names.*.npy'))
+        NAMES = np.concatenate([np.load(p, allow_pickle=True) for p in parts]) if parts else np.full(len(B), '', dtype=object)
+        if len(NAMES) != len(B):                            # a file left from an older run: better none than the wrong ones
+            say('the names beside the shapes do not fit them, so areas are applied to every house in them'); NAMES = np.full(len(B), '', dtype=object)
     # inside a hill there is nothing
     hills = Hills(CITY)
     if hills.bytes: B = B[~hills.over(B[:, 0], B[:, 1], 5)]; cells = {k: kept for k, v in cells.items() if (kept := [r for r in v if hills.over(*r[2].T, 3).mean() < .34])}
     say('shapes ready'); rng = np.random.default_rng(4); h = heights(B, look, rng)
+    # Where the map has a whole complex but no height for any of it, the 90 m satellite grid smears one number over
+    # everything. "areas" in build.json gives those the storeys they are published to have: lat, lon, radius, floors.
+    # A radius alone would also lift the club house, the shops and the pump houses that stand among the towers, so:
+    #   a fifth number  - the footprint of one of the real blocks; only that size and larger is lifted
+    #   "to"            - and no larger than this. A building much bigger than a block is a school, a club house or
+    #                     an amenity hall, never a tower of flats, and those are often unnamed in the map, so size is
+    #                     the only thing that can tell them apart from the blocks.
+    #   "except"        - names of houses inside the area that are not as tall as the rest, left at their own height
+    # Putting the club house and the shops here is right, not a workaround: they are in the same published complex.
+    if AREAS is None or not AREAS:
+        pass
+    else:
+        for area in AREAS:
+            at, floors = (area['at'], area['floors']) if isinstance(area, dict) else (area[:3], area[3])
+            la, lo, rad = at
+            least = area.get('from', 0) if isinstance(area, dict) else (area[4] if len(area) > 4 else 0)
+            most = area.get('to', 1e9) if isinstance(area, dict) else 1e9
+            ax, az = (lo - LON0) * KX, -(la - LAT0) * KZ
+            near = (np.hypot(B[:, 0] - ax, B[:, 1] - az) < rad) & (B[:, 5] >= least) & (B[:, 5] <= most)
+            left = area.get('except') if isinstance(area, dict) else None
+            if left and NAMES is not None and len(NAMES) == len(B):
+                near &= ~np.isin(NAMES, list(left))
+            h[near] = floors * 3.2 + 1
+            say('an area given its own storeys', (round(la, 4), round(lo, 4)), f'{rad} m', f'{floors} floors, {floors * 3.2 + 1:.0f} m', f'{least:.0f}-{most if most < 1e8 else 0:.0f} m2', 'houses', int(near.sum()), f'left out {len(left or [])}')
     # one outline this big without a height or storeys is a whole site: a campus, a power station, a school with its grounds
     k = ~((B[:, 5] > SITE) & np.isnan(B[:, 6]) & ~(B[:, 7] > 0) & (B[:, 8] == 0)); B, h = B[k], h[k]
     own = np.ones(len(B), bool)

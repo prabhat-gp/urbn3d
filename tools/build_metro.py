@@ -510,13 +510,23 @@ def main():
                 axes.append(points[max(0, i - 4) : i + 5])
     ids, (steps, fares), exits = metro.ids(), metro.fares(), metro.exits()
     alias, hindi, local = (metro.build.get(key, {}) for key in ('alias', 'hindi', 'local'))
+    # A planned line is not in the map, so this tool cannot build it: it is drawn from the timetable
+    # data by hand, or by a city's own build_future.py. Keep whatever the city already has, or a
+    # rebuild of an open line would quietly drop the line that is still to come.
+    future = []
+    if (city.data / 'net.json').exists():
+        try:
+            future = json.loads((city.data / 'net.json').read_text(encoding='utf8')).get('fut', [])
+        except (OSError, ValueError):
+            future = []
+    future = metro.build.get('future', future)
     stations = [
         [id, s['name'], s['name'], local.get(s['name']) or s['local'] or s['hindi'], round(s['x']), round(s['z']), s['below'], alias.get(s['name'], ''), hindi.get(s['name']) or s['hindi'] or s['local']]
         for id, s in zip(ids, metro.stations, strict=True)
     ]
     net = dict(
         feed='', valid='', st=stations, lines=metro.lines, pat=metro.patterns, svc=metro.starts, exceptions={},
-        fares=fares, fareSteps=steps, change={}, ent=exits, over=[], places=places_of(city, work, metro.stations), fut=[], district=outline_of(city, work),
+        fares=fares, fareSteps=steps, change={}, ent=exits, over=[], places=places_of(city, work, metro.stations), fut=future, district=outline_of(city, work),
     )  # fmt: skip
     city.data.mkdir(parents=True, exist_ok=True)
     write_json(city.data / 'net.json', net)

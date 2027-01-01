@@ -104,18 +104,58 @@ What lies below the ground, such as a stepwell, goes into its `pit`: `{ y, holes
 
 Some keys of `build.json` help the scripts. All are optional, and `cities/mumbai/build.json` uses most of them:
 
-| Key            | Meaning                                                                                                                    |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `huts`         | Outlines of areas so dense that the map has only some of their houses. They are filled with small ones                     |
-| `offices`      | A district of offices to draw with real outlines: its area, heights and names. `build_offices.py` makes `offices.json`     |
-| `models`       | `[lat, lon, radius]`: no plain houses here                                                                                 |
-| `towers`       | Towers the map lacks: `[lat, lon, width, depth, angle, height]`                                                            |
-| `hills`        | `true` for a city that is not flat, `"slopes"` for one built on slopes. The heights are downloaded, main roads cut through |
-| `terraces`     | Level ground on a hill, for a palace: `[x, z, width, depth, angle, height]`                                                |
-| `notTowers`    | Names of buildings with a wrong height                                                                                     |
-| `wrongHeights` | Names of houses whose height is wrong in the map, so that it is estimated like that of the others                          |
-| `rename`       | Better names of stations: `{ "Anandnagar": "Anand Nagar" }`                                                                |
-| `local`        | Their names in the language of the city, where the map has none, and `hindi` for those in Hindi                            |
+| Key            | Meaning                                                                                                                                                                                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `huts`         | Outlines of areas so dense that the map has only some of their houses. They are filled with small ones                                                                                                                                                                                                        |
+| `offices`      | A district of offices to draw with real outlines: its area, heights and names. `build_offices.py` makes `offices.json`                                                                                                                                                                                        |
+| `models`       | `[lat, lon, radius]`: no plain houses here                                                                                                                                                                                                                                                                    |
+| `towers`       | Towers the map lacks: `[lat, lon, width, depth, angle, height]`                                                                                                                                                                                                                                               |
+| `towersFrom`   | The height from which on a building is drawn as a tower of its own, in metres                                                                                                                                                                                                                                 |
+| `towersWithin` | `[west, north, east, south]`: where the city's box is much wider than the city, so it reaches the skyline next door                                                                                                                                                                                           |
+| `areas`        | A complex the map has but has no height for. The satellite height grid covers 90 m at a time, so it smears one number over every building in a site, and a site that is 46 identical blocks of 13 floors comes out as a single flat height. This gives them the storeys they are published to have. See below |
+| `hills`        | `true` for a city that is not flat, `"slopes"` for one built on slopes. The heights are downloaded, main roads cut through                                                                                                                                                                                    |
+| `terraces`     | Level ground on a hill, for a palace: `[x, z, width, depth, angle, height]`                                                                                                                                                                                                                                   |
+| `notTowers`    | Names of buildings with a wrong height                                                                                                                                                                                                                                                                        |
+| `wrongHeights` | Names of houses whose height is wrong in the map, so that it is estimated like that of the others                                                                                                                                                                                                             |
+| `rename`       | Better names of stations: `{ "Anandnagar": "Anand Nagar" }`                                                                                                                                                                                                                                                   |
+| `local`        | Their names in the language of the city, where the map has none, and `hindi` for those in Hindi                                                                                                                                                                                                               |
+
+#### `areas`, in full
+
+Only where a floor count is **published** — a builder's or a housing society's own figure. Never a guess:
+a wrong number is worse than the honest approximation the app already makes.
+
+```json
+"areas": [
+  {
+    "at": [19.00491, 73.01555, 400],
+    "floors": 13,
+    "from": 600,
+    "to": 1000,
+    "except": ["Seawoods Estates Club House", "Shops 9 to 14"]
+  }
+]
+```
+
+| Field    | Meaning                                                                                                                                                                                                        |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `at`     | `[lat, lon, radius in metres]`                                                                                                                                                                                 |
+| `floors` | The published storeys. The height becomes `floors * 3.2 + 1`                                                                                                                                                   |
+| `from`   | Only buildings of this footprint in m² and larger are lifted. Optional                                                                                                                                         |
+| `to`     | And no larger than this. **A building much bigger than a block is a school or a club house, never a tower**, and those are often unnamed in the map, so size is the only thing that tells them apart. Optional |
+| `except` | Exact names left at their own height. Needed for what is neither tower-sized nor oversized, and for anything easier to name than to measure. Optional                                                          |
+
+A radius alone is not enough. In the NRI Complex at Seawoods it lifted 450 buildings to 43 m, among
+them the club house of both phases, the shops, the guest house, the courts and the pump houses.
+
+`from` alone is not enough either: that club house is 1,590 m² where a real block is 855 m², so it is
+the **larger** of the two, and only its name keeps it down. An entry that used neither lifted the
+Delhi Public School, at 4,646 m². Check the build log line: it names how many houses were lifted.
+
+Note the plain form `[lat, lon, radius, floors]` also works.
+
+**Delete `shapes.pkl` and `names.*.npy` from the work folder after changing this**, or the cached
+shapes skip the step that records the names `except` matches on.
 
 ## Vehicles
 

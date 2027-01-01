@@ -16,6 +16,7 @@ import { OLD_CITY as HYDERABAD } from '../cities/hyderabad/landmarks/old-city.js
 import { OLD_CITY as JAIPUR } from '../cities/jaipur/landmarks/old-city.js';
 import { RIVER as HOOGHLY } from '../cities/kolkata/landmarks/bridges.js';
 import { FORT } from '../cities/mumbai/landmarks/fort.js';
+import { STADIUM as NAVI_MUMBAI } from '../cities/navi-mumbai/landmarks/dy-patil.js';
 import { WADA } from '../cities/pune/landmarks/wada.js';
 
 const all = (list) => list.filter(({ make }) => make),
@@ -36,6 +37,8 @@ const all = (list) => list.filter(({ make }) => make),
     // the Delhi Gate, which looks to the north, between its two bastions
     pune: { from: [WADA], index: 0, reach: 16.2, fine: 0.15, at: { x: 85.2, z: 146, angle: Math.PI } },
     bangalore: { make: makeVidhanaSoudha, angle: VIDHANA_SOUDHA.angle, reach: 140, fine: 0.4 },
+    // the stadium reads best whole, from above one corner
+    'navi-mumbai': { from: NAVI_MUMBAI, index: 0, reach: 150, fine: 0.6, at: { x: 716, z: -1251, angle: -0.16 } },
   };
 
 const bake = ({ from, index, make, reach, fine, at, angle }) => {

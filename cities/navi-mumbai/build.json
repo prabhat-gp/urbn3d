@@ -1,0 +1,158 @@
+{
+  "towersFrom": 90,
+  "towersWithin": [72.93, 19.175, 73.16, 18.9],
+  "models": [[19.0421, 73.0267, 150]],
+  "areas": [
+    {
+      "at": [19.00491, 73.01555, 400],
+      "floors": 13,
+      "from": 600,
+      "to": 1000,
+      "except": [
+        "Seawoods Estates Club House",
+        "Seawoods Estates Guest House",
+        "Seawoods Estates Telecom Office",
+        "Seawoods Estates Administrative Office",
+        "Shops 9 to 14",
+        "Shop 1",
+        "Shop 2, 3, 4, 5",
+        "Shop 6, 7,",
+        "Badminton Court",
+        "Billiards",
+        "Squash Court",
+        "Water Tower",
+        "Fireworks Store",
+        "Doctor's Clinic",
+        "Club Restaurant"
+      ]
+    }
+  ],
+  "notTowers": [
+    "25 South",
+    "Ahuja Towers",
+    "Oberoi Sky City A",
+    "Oberoi Sky City B",
+    "Oberoi Sky City C",
+    "Oberoi Sky City D",
+    "Oberoi Sky City E",
+    "Oberoi Sky City F",
+    "Oberoi Springs",
+    "Lodha Allura",
+    "Lodha Parkside",
+    "Lodha Adrina",
+    "Lodha Marquise",
+    "Lodha Kiara",
+    "Lodha Trump Tower",
+    "World One",
+    "World View",
+    "World Crest",
+    "Indiabulls Sky",
+    "Indiabulls Sky Forest",
+    "One Avighna Park",
+    "Arav",
+    "Ahan",
+    "Avyan",
+    "Ashar Aria",
+    "Kanakia Levels",
+    "DOSTI OAK",
+    "Orchid Enclave",
+    "four seasons private residences"
+  ],
+  "language": "mr",
+  "lines": {
+    "N1": {
+      "name": "Line 1",
+      "local": "मार्गिका १",
+      "colour": "#77248B",
+      "relations": [[16533435, 16533436]],
+      "first": "6:00",
+      "last": "22:00",
+      "every": [10, 15],
+      "fare": "nm",
+      "minutes": 25
+    }
+  },
+  "fares": {
+    "nm": [
+      [4, 10],
+      [8, 20],
+      [99, 30]
+    ]
+  },
+  "places": [
+    ["CBD Belapur", "Area", 19.019, 73.0391, "Belapur|Belapur CBD"],
+    ["Vashi", "Area", 19.0758, 72.9952, "Vashi Sector 17"],
+    ["Nerul", "Area", 19.0371, 73.0233, "Nerul East|Nerul West"],
+    ["Kharghar", "Area", 19.0525, 73.0735, ""],
+    ["Seawoods", "Area", 19.014, 73.0146, "Seawoods Darave"],
+    ["Airoli", "Area", 19.1583, 72.9967, ""],
+    ["Ghansoli", "Area", 19.1193, 72.9995, ""],
+    ["Turbhe", "Area", 19.0786, 73.0135, ""],
+    ["Sanpada", "Area", 19.0607, 73.0117, ""],
+    ["Ulwe", "Area", 18.9708, 73.0215, ""],
+    ["Kamothe", "Area", 19.0184, 73.0966, ""],
+    ["Panvel", "Area", 18.9894, 73.1227, ""],
+    ["Kopar Khairane", "Area", 19.1056, 72.9989, "Koparkhairane"],
+    ["Central Park, Kharghar", "Park", 19.0537, 73.076, "Central Park"],
+    ["Wonders Park", "Park", 19.0251, 73.026, "Wonders Park Nerul"],
+    ["Rock Garden", "Park", 19.0302, 73.0201, "Rock Garden Nerul"],
+    ["Jewel of Navi Mumbai", "Park", 19.026, 73.01, "Nerul Lake|Nerul Garden"],
+    ["Sagar Vihar Garden", "Park", 19.0756, 72.9842, "Sagar Vihar|Mini Seashore"],
+    ["Dr. DY Patil Sports Stadium", "Stadium", 19.0421, 73.0267, "DY Patil Stadium|Navi Mumbai Stadium"],
+    ["Belapur Fort", "Sight", 19.0088, 73.0288, ""],
+    ["ISKCON Temple Kharghar", "Temple", 19.0494, 73.0701, "ISKCON Kharghar"],
+    ["Balaji Temple Nerul", "Temple", 19.0324, 73.0142, "Nerul Balaji Temple"],
+    ["Pandavkada Falls", "Sight", 19.0466, 73.0857, "Pandavkada Waterfall"],
+    ["Navi Mumbai International Airport", "Airport", 18.9914, 73.0646, "NMIA|NMI|Dinkar Balu Patil International Airport"],
+    ["Thane Creek Flamingo Sanctuary", "Park", 19.045, 72.99, "Flamingo Sanctuary"],
+    ["Parsik Hill", "Park", 19.0336, 73.0331, "Parsik Hills"],
+    ["Utsav Chowk", "Sight", 19.0326, 73.0589, "Utsav Chowk Kharghar"]
+  ],
+  "rename": {
+    "Khargar Village": "Kharghar Village",
+    "Pethali - Taloja": "Pethali - Taloja"
+  },
+  "alias": {
+    "CBD Belapur": "Belapur|Belapur CBD|CBD Belapur Railway Station",
+    "Utsav Chowk": "Utsav Chowk (Kharghar)",
+    "Central Park": "Central Park (Kharghar)",
+    "Pethpada": "Pethpada (Kharghar)",
+    "Pethali - Taloja": "Pethali Taloja|Pethali",
+    "Navi Mumbai International Airport": "NMIA|NMI",
+    "Kopar Khairane": "Koparkhairane"
+  },
+  "known": [
+    "Vashi",
+    "Kharghar",
+    "Panvel",
+    "Airoli",
+    "Ghansoli",
+    "Turbhe",
+    "Sanpada",
+    "Ulwe",
+    "Taloja",
+    "Digha",
+    "Juinagar",
+    "Mahape",
+    "Kopar Khairane",
+    "Seawoods",
+    "Nerul",
+    "Belapur",
+    "Kamothe"
+  ],
+  "names": [
+    ["Thane Creek", "ठाणे खाडी", "ठाणे क्रीक", 19.055, 72.992, 1, "water"],
+    ["Elephanta Island", "एलिफंटा बेट", "एलिफेंटा द्वीप", 18.9628, 72.9315, 2, "sight"],
+    ["Nerul Lake", "नेरूळ तलाव", "नेरुल झील", 19.026, 73.01, 2, "water"],
+    ["Central Park, Kharghar", "सेंट्रल पार्क, खारघर", "सेंट्रल पार्क, खारघर", 19.0537, 73.076, 1, "green"],
+    [
+      "Navi Mumbai International Airport",
+      "नवी मुंबई आंतरराष्ट्रीय विमानतळ",
+      "नवी मुंबई अंतर्राष्ट्रीय हवाई अड्डा",
+      18.9914,
+      73.0646,
+      1,
+      "field"
+    ]
+  ]
+}

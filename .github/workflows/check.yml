@@ -23,4 +23,4 @@ jobs:
       - run: npm ci
       - run: npm run check
       - name: The other cities
-        run: for city in mumbai hyderabad delhi ahmedabad jaipur kolkata pune; do CITY=$city ROUNDS=0.04 npm test; done
+        run: for city in mumbai navi-mumbai hyderabad delhi ahmedabad jaipur kolkata pune; do CITY=$city ROUNDS=0.04 npm test; done
